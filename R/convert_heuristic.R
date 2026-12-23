@@ -112,9 +112,7 @@ date_time_to_tsp <- function(x, frequency = NULL) {
     y <- st$year + 1900L
     m <- st$mon + 1L
     d <- st$mday
-    start <- y
-    if (is_near(frequency, 4)) start <- c(y, ((m - 1) / 3) + 1)
-    if (is_near(frequency, 12)) start <- c(y, m)
+    start <- c(y, ((m - 1) / (12 / frequency)) + 1)
     if (d != 1L) {
       stop0(
         "time column must be specified as the first date of the period"
